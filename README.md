@@ -1,14 +1,3 @@
----
-AIGC:
-  ContentProducer: '001191110102MAD55U9H0F10002'
-  ContentPropagator: '001191110102MAD55U9H0F10002'
-  Label: '1'
-  ProduceID: '138def2b-5a72-4e72-b4fc-c0d5e04f9fb1'
-  PropagateID: '138def2b-5a72-4e72-b4fc-c0d5e04f9fb1'
-  ReservedCode1: '3c30380a-5a9f-40a8-bfe4-fdd6b3f21b82'
-  ReservedCode2: '3c30380a-5a9f-40a8-bfe4-fdd6b3f21b82'
----
-
 # cupass-core
 
 > Browser-side data modules and algorithm building blocks from [cupass.com](https://www.cupass.com) — smart card, EMV, cryptography and checksum utilities.
@@ -66,5 +55,3 @@ The files in `src/` are the **production copies** served by www.cupass.com. Upst
 ## License
 
 MIT — see [LICENSE](LICENSE). Data dictionaries are factual reference data (tag names, AID values) compiled from public EMV/ISO/GlobalPlatform/UnionPay documentation.
-
-> AI生成
