@@ -60,6 +60,9 @@ function sm4CalRK(ka) {
     return b ^ rotl(b, 13) ^ rotl(b, 23);
 }
 
+// 系统参数 FK（GB/T 32907-2016）
+const FK = [0xa3b1bac6, 0x56aa3350, 0x677d9197, 0xb27022dc];
+
 // 密钥扩展
 function sm4ExpandKey(keyBytes) {
     let MK = [];
@@ -67,12 +70,12 @@ function sm4ExpandKey(keyBytes) {
         MK[i] = (keyBytes[i*4] << 24) | (keyBytes[i*4+1] << 16) | (keyBytes[i*4+2] << 8) | keyBytes[i*4+3];
     }
     let K = new Array(36);
-    for (let i = 0; i < 4; i++) K[i] = MK[i] ^ CK[i];
+    for (let i = 0; i < 4; i++) K[i] = MK[i] ^ FK[i];
     for (let i = 4; i < 36; i++) {
-        K[i] = K[i-4] ^ sm4CalRK(K[i-3] ^ K[i-2] ^ K[i-1] ^ CK[i]);
+        K[i] = K[i-4] ^ sm4CalRK(K[i-3] ^ K[i-2] ^ K[i-1] ^ CK[i-4]);
     }
     let rk = new Array(32);
-    for (let i = 0; i < 32; i++) rk[i] = K[35 - i];
+    for (let i = 0; i < 32; i++) rk[i] = K[i + 4];
     return rk;
 }
 
@@ -122,7 +125,7 @@ export function sm4EncryptCBC(plainBytes, keyBytes, ivBytes) {
 export function sm4DecryptCBC(cipherBytes, keyBytes, ivBytes) {
     if (keyBytes.length !== 16) throw new Error('SM4 密钥必须为 16 字节');
     if (ivBytes.length !== 16) throw new Error('IV 必须为 16 字节');
-    const rk = sm4ExpandKey(keyBytes);
+    const rk = sm4ExpandKey(keyBytes).reverse();
     let prev = ivBytes.slice();
     let plainPadded = new Uint8Array(cipherBytes.length);
     for (let i = 0; i < cipherBytes.length; i += 16) {
